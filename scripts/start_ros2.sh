@@ -20,20 +20,14 @@ run zed "ros2 launch zed_wrapper zed_camera.launch.py camera_model:=zedxm"
 echo "Starting WHILL CR2 driver"
 run whill "ros2 run whill_driver whill --ros-args -p port_name:=/dev/whill"
 
+echo "Starting WHILL CR2 description"
+run description "ros2 launch whillcr2_description description.launch.py"
+
 echo "Starting joy node"
 run joy "ros2 run joy joy_node"
 
-#echo "Starting pointclouds fusion"
-#run ? "ros2 ?"
-
 echo "Starting pointcloud_to_laserscan"
 run laserscan "ros2 launch pointcloud_to_laserscan '${LAUNCH_DIR}'/pointcloud_to_laserscan_launch.py"
-
-#echo "Starting WHILL CR2 state publisher"
-#run whillcr2_tf "ros2 ??  state_publisher.launch.py"
-
-#echo "Starting LiDAR odometry"
-#run kiss_icp "ros2 launch kiss_icp odometry.launch.py topic:=/concatenated_cloud"
 
 echo "Starting SLAM Toolbox"
 run slam "ros2 launch slam_toolbox online_async_launch.py slam_params_file:='${CONFIG_DIR}'/mapper_params_online_async.yaml"

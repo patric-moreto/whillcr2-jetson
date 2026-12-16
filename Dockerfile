@@ -22,6 +22,12 @@ RUN cd .. && source /opt/ros/$ROS_DISTRO/setup.bash && rosdep update && \
     rosdep install --from-paths src --ignore-src -r -y && \
     colcon build --packages-select unitree_lidar_ros2
 
+# --- Clone ROS 2 Whill CR2 description repository
+# --- From https://github.com/patric-moreto/whillcr2_description
+RUN git clone https://github.com/patric-moreto/whillcr2_description.git
+RUN cd .. && source  /opt/ros/$ROS_DISTRO/setup.bash &&  \
+    colcon build --packages-select whillcr2_description
+
 # --- Install several ROS 2 packages
 RUN apt-get update && apt-get install -y --no-install-recommends \
     ros-$ROS_DISTRO-slam-toolbox ros-$ROS_DISTRO-navigation2 \
