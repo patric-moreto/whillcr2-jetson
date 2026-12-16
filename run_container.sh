@@ -19,8 +19,8 @@ docker run \
 	--gpus all \
 	--privileged \
 	--env NVIDIA_DRIVER_CAPABILITIES=all \
-	--env DISPLAY=$DISPLAY \
-	--env XAUTHORITY=$XAUTHORITY \
+	--env DISPLAY \
+	-v ${XAUTHORITY:-$HOME/.Xauthority}:/root/.Xauthority:ro \
 	-v $BASH_DIR/ros2_ws/launch:/root/ros2_ws/launch \
 	-v $BASH_DIR/ros2_ws/config:/root/ros2_ws/config \
 	-v /tmp:/tmp \
