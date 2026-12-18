@@ -3,10 +3,6 @@ run () {
         sleep 1
 }
 
-#source /opt/ros/$ROS_DISTRO/setup.bash                               
-#source /root/ros2_ws/install/setup.bash
-#export ROS_DOMAIN_ID=30
-
 LAUNCH_DIR=/root/ros2_ws/launch
 CONFIG_DIR=/root/ros2_ws/config
 
@@ -23,8 +19,11 @@ run whill "ros2 run whill_driver whill --ros-args -p port_name:=/dev/whill"
 echo "Starting WHILL CR2 description"
 run description "ros2 launch whillcr2_description description.launch.py"
 
+echo "Powering on Whill CR2..."
+ros2 service call /whill/set_power_srv whill_msgs/SetPower '{p0: 1}'
+
 echo "Starting joy node"
-run joy "ros2 run joy joy_node"
+run joy "ros2 run joy joy_node --ros-args -r /joy:=/whill/controller/joy"
 
 echo "Starting pointcloud merging"
 run polka "ros2 launch polka polka.launch.py config_file:='${CONFIG_DIR}'/pointcloud_merge_params.yaml"
